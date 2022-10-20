@@ -5,7 +5,7 @@
 
   <groupId>br.ufes.inf.labes</groupId>
   <artifactId>jbutler-base-project</artifactId>
-  <version>2.0.2</version>
+  <version>2.0.3</version>
   <packaging>war</packaging>
 
   <name>jbutler-base-project</name>
@@ -30,7 +30,7 @@
     <dependency>
       <groupId>br.ufes.inf.labes</groupId>
       <artifactId>jbutler</artifactId>
-      <version>2.0.2</version>
+      <version>2.0.3</version>
     </dependency>
     <dependency>
       <groupId>org.webjars</groupId>
