@@ -103,8 +103,9 @@
                 </p:outputPanel>
 
                 <f:facet name="footer">
-                    <p:commandButton value="#{msgs['jbutler.crud.button.save']}" icon="pi pi-check" actionListener="#{manageMyObjectsController.save}" onclick="PF('listingPanel').show()" oncomplete="PF('formPanel').close()" process="manage-entity-content @this" />
+                    <p:commandButton id="saveButton" value="#{msgs['jbutler.crud.button.save']}" icon="pi pi-check" actionListener="#{manageMyObjectsController.save}" onclick="PF('listingPanel').show()" oncomplete="PF('formPanel').close()" process="manage-entity-content @this" />
                     <p:commandButton value="#{msgs['jbutler.crud.button.cancel']}" icon="pi pi-times" onclick="PF('listingPanel').show(); PF('formPanel').close()"/>
+                    <p:defaultCommand target="saveButton" />
                 </f:facet>
             </p:panel>
 
