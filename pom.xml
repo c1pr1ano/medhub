@@ -3,17 +3,17 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>br.ufes.inf.labes</groupId>
-  <artifactId>jbutler-base-project</artifactId>
+  <groupId>br.ufes.inf.dwws.medhub</groupId>
+  <artifactId>medhub</artifactId>
   <version>2.1.2</version>
   <packaging>war</packaging>
 
-  <name>jbutler-base-project</name>
+  <name>MedHub</name>
   <url>https://gitlab.labes.inf.ufes.br/labes/jbutler-base-project</url>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.release>17</maven.compiler.release>
+    <maven.compiler.release>21</maven.compiler.release>
     <failOnMissingWebXml>false</failOnMissingWebXml>
   </properties>
 
@@ -53,7 +53,7 @@
   </dependencies>
 
   <build>
-    <finalName>jbutler-base-project</finalName>
+    <finalName>medhub</finalName>
 
     <pluginManagement>
       <plugins>
@@ -65,10 +65,10 @@
           <artifactId>maven-resources-plugin</artifactId>
           <version>3.3.1</version>
         </plugin>
-        <plugin>
+        <!-- <plugin>
           <artifactId>maven-compiler-plugin</artifactId>
           <version>3.13.0</version>
-        </plugin>
+        </plugin> -->
         <plugin>
           <artifactId>maven-surefire-plugin</artifactId>
           <version>3.2.5</version>
@@ -96,6 +96,19 @@
         <plugin>
           <artifactId>maven-war-plugin</artifactId>
           <version>3.4.0</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.13.0</version>
+          <configuration>
+            <annotationProcessorPaths>
+              <path>
+                <groupId>org.hibernate.orm</groupId>
+                <artifactId>hibernate-jpamodelgen</artifactId>
+                <version>6.4.4.Final</version>
+              </path>
+            </annotationProcessorPaths>
+          </configuration>
         </plugin>
         <plugin>
           <groupId>org.wildfly.plugins</groupId>
