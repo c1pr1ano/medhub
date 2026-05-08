@@ -1,3 +1,4 @@
-# JButler Base Project
 
-Base Web Application project used at JButler's tutorial to quickly get the system up and running.
+# 2026-MedHub
+
+Assignment for the 2026 edition of the "Web Development and the Semantic Web" course, by Fabio Cipriano Soave and Felipe Martins Hulle
