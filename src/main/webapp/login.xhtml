@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>MedHub - Login</title>
+</h:head>
+
+<h:body>
+    <div style="width:400px; margin:100px auto; padding:30px; 
+                border:1px solid #ccc; border-radius:8px;">
+
+        <h2 style="text-align:center;">MedHub</h2>
+        <h4 style="text-align:center; color:#666;">Sistema de Gestão de Clínicas</h4>
+
+        <h:form id="loginForm">
+            <p>
+                <label>Usuário:</label><br/>
+                <p:inputText value="#{authenticationController.username}" 
+                             style="width:100%"/>
+            </p>
+            <p>
+                <label>Senha:</label><br/>
+                <p:password value="#{authenticationController.password}" 
+                            style="width:100%" feedback="false"/>
+            </p>
+            <p>
+                <p:commandButton value="Entrar" 
+                                 action="#{authenticationController.login}"
+                                 style="width:100%"/>
+            </p>
+        </h:form>
+
+    </div>
+</h:body>
+</html>
