@@ -4,8 +4,11 @@ import br.ufes.inf.dwws.medhub.core.domain.User;
 import br.ufes.inf.dwws.medhub.core.persistence.UserDAO;
 import br.ufes.inf.labes.jbutler.ejb.persistence.exceptions.MultiplePersistentObjectsFoundException;
 import br.ufes.inf.labes.jbutler.ejb.persistence.exceptions.PersistentObjectNotFoundException;
+import com.github.adminfaces.template.session.AdminSession;
+import jakarta.annotation.security.PermitAll;
 import jakarta.ejb.EJB;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.enterprise.inject.Specializes;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 import jakarta.security.enterprise.SecurityContext;
@@ -20,7 +23,9 @@ import java.util.logging.Logger;
 
 @Named
 @SessionScoped
-public class AuthenticationController implements Serializable {
+@Specializes
+@PermitAll
+public class AuthenticationController extends AdminSession implements Serializable {
 
     private static final Logger logger =
         Logger.getLogger(AuthenticationController.class.getCanonicalName());
@@ -88,4 +93,9 @@ public class AuthenticationController implements Serializable {
     public void setPassword(String password) { this.password = password; }
 
     public User getCurrentUser() { return currentUser; }
+
+    @Override
+    public boolean isLoggedIn() {
+        return currentUser != null;
+    }
 }
