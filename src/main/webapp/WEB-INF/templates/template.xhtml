@@ -1,52 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui:composition 
   xmlns="http://www.w3.org/1999/xhtml" 
-  xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
-  xmlns:f="http://xmlns.jcp.org/jsf/core" 
-  xmlns:h="http://xmlns.jcp.org/jsf/html"
-  xmlns:jsf="http://xmlns.jcp.org/jsf"
-  xmlns:pt="http://xmlns.jcp.org/jsf/passthrough" 
+  xmlns:ui="jakarta.faces.facelets"
+  xmlns:f="jakarta.faces.core" 
+  xmlns:h="jakarta.faces.html"
   xmlns:p="http://primefaces.org/ui"
   template="/admin.xhtml">
 
   <ui:define name="head">
-    <title><h:outputText value="JButler Base :: " /><ui:insert name="title" /></title>
-    <h:outputStylesheet library="webjars" name="font-awesome/6.1.0/css/all.min-jsf.css" />
-    <h:outputStylesheet library="webjars" name="font-awesome/6.1.0/css/v4-shims.min-jsf.css" />
+    <title><h:outputText value="MedHub :: " /><ui:insert name="title" /></title>
+    <h:outputStylesheet library="webjars" name="font-awesome/6.5.1/css/all.min-jsf.css" />
   </ui:define>
 
   <ui:define name="logo-lg">
-    <span class="logo-lg"><b>JButler Base</b></span>
+    <span class="logo-lg"><b>Med</b>Hub</span>
   </ui:define>
 
   <ui:define name="logo-mini">
-        [JB]
-    </ui:define>
+    [MH]
+  </ui:define>
+
+  <ui:define name="top-menu">
+    <ul class="nav navbar-nav navbar-right">
+      <li>
+        <h:form>
+          <p:commandLink value="#{msgs['menu.logout']}"
+                        action="#{authenticationController.logout}"
+                        styleClass="btn btn-default btn-flat" />
+        </h:form>
+      </li>
+    </ul>
+  </ui:define>
 
   <ui:define name="menu">
     <ul class="sidebar-menu">
-
-      <!-- Menu entries. -->
-      <li><p:link outcome="/index">
+      <!-- Home -->
+      <li>
+        <h:link outcome="/index">
           <i class="fa fa-home"></i>
           <span><h:outputText value="#{msgs['menu.home']}" /></span>
-        </p:link></li>
-      <li><p:link outcome="/primefaces">
-          <i class="fa fa-wpforms"></i>
-          <span><h:outputText value="#{msgsSubsystem['menu.subsystem.primefaces']}" /></span>
-        </p:link></li>
-        <li><p:link outcome="/subsystem/manageMyObjects/index">
-          <i class="fa fa-database"></i>
-          <span><h:outputText value="#{msgsSubsystem['menu.subsystem.manageMyObjects']}" /></span>
-        </p:link></li>
-        <li><p:link outcome="/subsystem/manageMyObjects/lazy">
-          <i class="fa fa-database"></i>
-          <span><h:outputText value="#{msgsSubsystem['menu.subsystem.manageMyObjectsLazy']}" /></span>
-        </p:link></li>
-        <li><p:link outcome="/subsystem/manageMyObjects/formpanel">
-          <i class="fa fa-database"></i>
-          <span><h:outputText value="#{msgsSubsystem['menu.subsystem.manageMyObjectsSeparatedForm']}" /></span>
-        </p:link></li>
+        </h:link>
+      </li>
+
+      <!-- Administração -->
+      <li class="header">ADMINISTRAÇÃO</li>
+      <li>
+        <h:link outcome="/core/manageUsers/index">
+          <i class="fa fa-users"></i>
+          <span><h:outputText value="#{msgs['menu.manageUsers']}" /></span>
+        </h:link>
+      </li>
+
+      <!-- Clínica -->
+      <li class="header">CLÍNICA</li>
+      <li>
+        <h:link outcome="/patient/managePatients/index">
+          <i class="fa fa-user-injured"></i>
+          <span><h:outputText value="#{msgs['menu.managePatients']}" /></span>
+        </h:link>
+      </li>
+      <li>
+        <h:link outcome="/appointment/index">
+          <i class="fa fa-calendar-check"></i>
+          <span><h:outputText value="#{msgs['menu.appointment']}" /></span>
+        </h:link>
+      </li>
+      <li>
+        <h:link outcome="/appointment/scheduled">
+          <i class="fa fa-calendar"></i>
+          <span>Consultas Agendadas</span>
+        </h:link>
+      </li>
     </ul>
   </ui:define>
 
@@ -55,12 +79,11 @@
     <div class="pull-right hidden-xs" style="color: gray">
       <i>1.0.0</i>
     </div>
-
-    <!-- Customized JButler style. -->
     <style type="text/css">
       .ui-datatable td, th {
         padding: 4px 10px !important;
       }
     </style>
   </ui:define>
+
 </ui:composition>

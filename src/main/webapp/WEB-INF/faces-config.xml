@@ -10,10 +10,17 @@
             <base-name>br.ufes.inf.dwws.medhub.messages</base-name>
             <var>msgs</var>
         </resource-bundle>
+
         <resource-bundle>
-            <base-name>br.ufes.inf.dwws.medhub.faces</base-name>
-            <var>faces</var>
+            <base-name>br.ufes.inf.labes.jbutler.i18n.messages</base-name>
+            <var>jbutler</var>  
         </resource-bundle>
+
+        <resource-bundle>
+        <base-name>br.ufes.inf.dwws.medhub.core.view.manageUsers</base-name>
+        <var>msgsManageUsers</var>
+    </resource-bundle>
+    
     </application>
 
 </faces-config>

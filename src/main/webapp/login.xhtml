@@ -2,38 +2,55 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="jakarta.faces.html"
-      xmlns:f="jakarta.faces.core"
       xmlns:p="http://primefaces.org/ui">
 
 <h:head>
     <title>MedHub - Login</title>
+    <style>
+        body { background-color: #ecf0f5; font-family: 'Source Sans Pro', Arial, sans-serif; }
+        .login-box {
+            width: 360px; margin: 7% auto; padding: 30px;
+            background: #fff; border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,.2);
+        }
+        .login-box h2 { text-align: center; color: #3c8dbc; margin-bottom: 5px; }
+        .login-box h5 { text-align: center; color: #777; margin-bottom: 20px; }
+        .login-box input { width: 100%; margin-bottom: 10px; }
+        .login-box .btn { width: 100%; margin-top: 10px; }
+    </style>
 </h:head>
 
 <h:body>
-    <div style="width:400px; margin:100px auto; padding:30px; 
-                border:1px solid #ccc; border-radius:8px;">
-
-        <h2 style="text-align:center;">MedHub</h2>
-        <h4 style="text-align:center; color:#666;">Sistema de Gestão de Clínicas</h4>
+    <div class="login-box">
+        <h2>MedHub</h2>
+        <h5>Sistema de Gestão de Clínicas</h5>
 
         <h:form id="loginForm">
-            <p>
-                <label>Usuário:</label><br/>
-                <p:inputText value="#{authenticationController.username}" 
-                             style="width:100%"/>
-            </p>
-            <p>
-                <label>Senha:</label><br/>
-                <p:password value="#{authenticationController.password}" 
-                            style="width:100%" feedback="false"/>
-            </p>
-            <p>
-                <p:commandButton value="Entrar" 
-                                 action="#{authenticationController.login}"
-                                 style="width:100%"/>
-            </p>
-        </h:form>
+            <p:messages showDetail="true" closable="true" />
 
+            <p:outputLabel for="username" value="Usuário" />
+            <p:inputText id="username"
+                         value="#{authenticationController.username}"
+                         required="true"
+                         requiredMessage="Informe o usuário."
+                         style="width:100%; margin-bottom:10px;" />
+
+            <p:outputLabel for="password" value="Senha" />
+            <p:password id="password"
+                        value="#{authenticationController.password}"
+                        required="true"
+                        requiredMessage="Informe a senha."
+                        feedback="false"
+                        style="width:100%; margin-bottom:10px;" />
+
+            <p:commandButton value="Entrar"
+                            action="#{authenticationController.login}"
+                            ajax="false"
+                            style="width:100%"
+                            icon="pi pi-sign-in" />
+        </h:form>
     </div>
 </h:body>
 </html>
+
+

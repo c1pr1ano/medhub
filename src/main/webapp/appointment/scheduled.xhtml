@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="jakarta.faces.facelets"
+  xmlns:f="jakarta.faces.core"
+  xmlns:h="jakarta.faces.html"
+  xmlns:p="http://primefaces.org/ui"
+  xmlns:adm="http://github.com/adminfaces"
+  template="/WEB-INF/templates/template.xhtml">
+
+  <ui:define name="title">Consultas Agendadas</ui:define>
+  <ui:define name="description">Lista de todas as consultas agendadas</ui:define>
+
+  <ui:define name="body">
+    <adm:breadcrumb title="Consultas Agendadas" clear="true" />
+
+    <h:form id="form">
+      <p:panel header="Consultas Agendadas" styleClass="card no-border">
+        <p:dataTable value="#{scheduledAppointmentsController.appointments}"
+                     var="a"
+                     paginator="true"
+                     rows="10"
+                     emptyMessage="Nenhuma consulta encontrada."
+                     styleClass="ui-fluid"
+                     rowHover="true">
+
+          <p:column headerText="Paciente" sortBy="#{a.patient.name}">
+            <h:outputText value="#{a.patient.name}" />
+          </p:column>
+
+          <p:column headerText="Médico" sortBy="#{a.doctorName}">
+            <h:outputText value="#{a.doctorName}" />
+          </p:column>
+
+          <p:column headerText="CRM">
+            <h:outputText value="#{a.doctorCrm}" />
+          </p:column>
+
+          <p:column headerText="Data" sortBy="#{a.dateTime}">
+            <h:outputText value="#{a.dateTime}">
+              <f:convertDateTime type="localDateTime" pattern="dd/MM/yyyy" />
+            </h:outputText>
+          </p:column>
+
+          <p:column headerText="Horário">
+            <h:outputText value="#{a.dateTime}">
+              <f:convertDateTime type="localDateTime" pattern="HH:mm" />
+            </h:outputText>
+          </p:column>
+
+          <p:column headerText="Status" sortBy="#{a.status}">
+            <h:outputText value="#{a.status}" />
+          </p:column>
+
+          <p:column headerText="Observações">
+            <h:outputText value="#{a.notes}" />
+          </p:column>
+
+        </p:dataTable>
+      </p:panel>
+    </h:form>
+  </ui:define>
+</ui:composition>
