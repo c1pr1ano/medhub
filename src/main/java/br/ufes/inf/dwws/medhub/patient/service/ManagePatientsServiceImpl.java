@@ -16,6 +16,9 @@ import jakarta.ejb.Stateless;
 public class ManagePatientsServiceImpl extends CrudServiceImpl<Patient>
         implements ManagePatientsService {
 
+    @Override
+    public void authorize() { }
+
     @EJB
     private PatientDAO patientDAO;
 

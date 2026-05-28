@@ -140,4 +140,5 @@ public class AuthenticationController extends AdminSession implements Serializab
                currentUser.getRole() != null &&
                "MANAGER".equals(currentUser.getRole().name());
     }
+    
 }

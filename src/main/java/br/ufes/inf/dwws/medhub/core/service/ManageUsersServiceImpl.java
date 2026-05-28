@@ -7,18 +7,21 @@ import br.ufes.inf.labes.jbutler.ejb.application.validation.CrudException;
 import br.ufes.inf.labes.jbutler.ejb.persistence.BaseDAO;
 import br.ufes.inf.labes.jbutler.ejb.persistence.exceptions.MultiplePersistentObjectsFoundException;
 import br.ufes.inf.labes.jbutler.ejb.persistence.exceptions.PersistentObjectNotFoundException;
-import jakarta.annotation.security.PermitAll;
-// import jakarta.annotation.security.RolesAllowed;
+// import jakarta.annotation.security.PermitAll;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
 import jakarta.security.enterprise.identitystore.Pbkdf2PasswordHash;
 
 @Stateless
-// @RolesAllowed("ADMIN")
-@PermitAll
+@RolesAllowed("ADMIN")
 public class ManageUsersServiceImpl extends CrudServiceImpl<User>
         implements ManageUsersService {
+
+    // Adicione este método:
+    @Override
+    public void authorize() { }
 
     @EJB
     private UserDAO userDAO;

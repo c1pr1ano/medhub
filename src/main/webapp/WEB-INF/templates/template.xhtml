@@ -42,35 +42,40 @@
         </h:link>
       </li>
 
-      <!-- Administração -->
-      <li class="header">ADMINISTRAÇÃO</li>
-      <li>
-        <h:link outcome="/core/manageUsers/index">
-          <i class="fa fa-users"></i>
-          <span><h:outputText value="#{msgs['menu.manageUsers']}" /></span>
-        </h:link>
-      </li>
+      <!-- Administração — só ADMIN -->
+      <h:panelGroup rendered="#{authenticationController.admin}">
+        <li class="header">ADMINISTRAÇÃO</li>
+        <li>
+          <h:link outcome="/core/manageUsers/index">
+            <i class="fa fa-users"></i>
+            <span><h:outputText value="#{msgs['menu.manageUsers']}" /></span>
+          </h:link>
+        </li>
+      </h:panelGroup>
 
-      <!-- Clínica -->
-      <li class="header">CLÍNICA</li>
-      <li>
-        <h:link outcome="/patient/managePatients/index">
-          <i class="fa fa-user-injured"></i>
-          <span><h:outputText value="#{msgs['menu.managePatients']}" /></span>
-        </h:link>
-      </li>
-      <li>
-        <h:link outcome="/appointment/index">
-          <i class="fa fa-calendar-check"></i>
-          <span><h:outputText value="#{msgs['menu.appointment']}" /></span>
-        </h:link>
-      </li>
-      <li>
-        <h:link outcome="/appointment/scheduled">
-          <i class="fa fa-calendar"></i>
-          <span>Consultas Agendadas</span>
-        </h:link>
-      </li>
+      <!-- Clínica — ADMIN, ATTENDANT ou MANAGER -->
+      <h:panelGroup rendered="#{authenticationController.admin or authenticationController.attendant or authenticationController.manager}">
+        <li class="header">CLÍNICA</li>
+        <li>
+          <h:link outcome="/patient/managePatients/index">
+            <i class="fa fa-user-injured"></i>
+            <span><h:outputText value="#{msgs['menu.managePatients']}" /></span>
+          </h:link>
+        </li>
+        <li>
+          <h:link outcome="/appointment/index">
+            <i class="fa fa-calendar-check"></i>
+            <span><h:outputText value="#{msgs['menu.appointment']}" /></span>
+          </h:link>
+        </li>
+        <li>
+          <h:link outcome="/appointment/scheduled">
+            <i class="fa fa-calendar"></i>
+            <span>Consultas Agendadas</span>
+          </h:link>
+        </li>
+      </h:panelGroup>
+
     </ul>
   </ui:define>
 
