@@ -104,60 +104,60 @@
         <p:outputPanel id="manage-entity-content">
           <p:outputPanel rendered="#{not empty managePatientsController.selectedEntity}">
             <p:panelGrid columns="2" layout="grid" styleClass="ui-fluid card p-3"
-              columnClasses="ui-grid-col-3,ui-grid-col-9">
+            columnClasses="ui-grid-col-4,ui-grid-col-8">
 
-              <!-- Nome -->
-              <p:outputLabel for="nameField" value="#{msgs['managePatients.field.name']}" />
-              <h:panelGroup id="nameGroup">
-                <p:message id="nameMsgs" for="nameField" />
-                <p:inputText id="nameField"
-                  value="#{managePatientsController.selectedEntity.name}" required="true"
-                  placeholder="Nome completo">
-                  <p:ajax event="blur" process="@this" update="nameMsgs" />
-                </p:inputText>
-              </h:panelGroup>
+            <p:outputLabel for="nameField" value="#{msgs['managePatients.field.name']}" />
+            <p:inputText id="nameField"
+              value="#{managePatientsController.selectedEntity.name}"
+              required="true" placeholder="Nome completo" style="width:100%">
+              <p:ajax event="blur" process="@this" update="nameField" />
+            </p:inputText>
 
-              <!-- CPF -->
-              <p:outputLabel for="cpfField" value="#{msgs['managePatients.field.cpf']}" />
-              <h:panelGroup id="cpfGroup">
-                <p:message id="cpfMsgs" for="cpfField" />
-                <p:inputText id="cpfField"
-                  value="#{managePatientsController.selectedEntity.cpf}" required="true"
-                  maxlength="14" placeholder="000.000.000-00">
-                  <p:ajax event="blur" process="@this" update="cpfMsgs" />
-                </p:inputText>
-              </h:panelGroup>
+            <p:outputLabel for="cpfField" value="#{msgs['managePatients.field.cpf']}" />
+            <p:inputText id="cpfField"
+              value="#{managePatientsController.selectedEntity.cpf}"
+              required="true" maxlength="14" placeholder="000.000.000-00" style="width:100%">
+              <p:ajax event="blur" process="@this" update="cpfField" />
+            </p:inputText>
 
-              <!-- Data de Nascimento -->
-              <p:outputLabel for="birthDateField" value="#{msgs['managePatients.field.birthDate']}" />
-              <h:panelGroup id="birthDateGroup">
-                <p:message id="birthDateMsgs" for="birthDateField" />
-                <p:datePicker id="birthDateField"
-                  value="#{managePatientsController.selectedEntity.birthDate}"
-                  pattern="#{msgs['jbutler.format.date.java']}"
-                  showButtonBar="true" mask="true" required="true" placeholder="dd/mm/aaaa" />
-              </h:panelGroup>
+            <p:outputLabel for="birthDateField" value="#{msgs['managePatients.field.birthDate']}" />
+            <p:datePicker id="birthDateField"
+              value="#{managePatientsController.selectedEntity.birthDate}"
+              pattern="dd/MM/yyyy" showButtonBar="true" mask="true"
+              required="true" placeholder="dd/mm/aaaa" style="width:100%" />
 
-              <!-- Telefone -->
-              <p:outputLabel for="phoneField" value="#{msgs['managePatients.field.phone']}" />
-              <h:panelGroup id="phoneGroup">
-                <p:message id="phoneMsgs" for="phoneField" />
-                <p:inputText id="phoneField"
-                  value="#{managePatientsController.selectedEntity.phone}" maxlength="15"
-                  placeholder="(27) 99999-9999">
-                  <p:keyFilter mask="phone" />
-                </p:inputText>
-              </h:panelGroup>
+            <p:outputLabel for="phoneField" value="#{msgs['managePatients.field.phone']}" />
+            <p:inputText id="phoneField"
+              value="#{managePatientsController.selectedEntity.phone}"
+              maxlength="15" placeholder="(27) 99999-9999" style="width:100%" />
 
-              <!-- Endereço -->
-              <p:outputLabel for="addressField" value="#{msgs['managePatients.field.address']}" />
-              <h:panelGroup>
-                <p:inputTextarea id="addressField"
-                  value="#{managePatientsController.selectedEntity.address}" maxlength="200"
-                  rows="3" placeholder="Logradouro, número, bairro, cidade" style="width:100%" />
-              </h:panelGroup>
+            <p:outputLabel for="cepField" value="CEP" />
+            <p:inputText id="cepField"
+              value="#{managePatientsController.selectedEntity.cep}"
+              maxlength="9" placeholder="00000-000" style="width:100%"
+              onblur="buscarCepViacep()" />
 
-            </p:panelGrid>
+            <p:outputLabel for="streetField" value="Rua" />
+            <p:inputText id="streetField"
+              value="#{managePatientsController.selectedEntity.street}"
+              maxlength="200" placeholder="Preenchido automaticamente" style="width:100%" />
+
+            <p:outputLabel for="neighborhoodField" value="Bairro" />
+            <p:inputText id="neighborhoodField"
+              value="#{managePatientsController.selectedEntity.neighborhood}"
+              maxlength="100" placeholder="Preenchido automaticamente" style="width:100%" />
+
+            <p:outputLabel for="cityField" value="Cidade" />
+            <p:inputText id="cityField"
+              value="#{managePatientsController.selectedEntity.city}"
+              maxlength="100" placeholder="Preenchida automaticamente" style="width:100%" />
+
+            <p:outputLabel for="stateField" value="Estado" />
+            <p:inputText id="stateField"
+              value="#{managePatientsController.selectedEntity.state}"
+              maxlength="2" placeholder="UF" style="width:100%" />
+
+          </p:panelGrid>
           </p:outputPanel>
         </p:outputPanel>
 
@@ -190,5 +190,28 @@
           styleClass="ui-confirmdialog-yes" />
       </p:confirmDialog>
     </h:form>
+
+    <script>
+    function buscarCepViacep() {
+        var cep = document.getElementById('form:cepField').value;
+        cep = cep.replace(/\D/g, '');
+        
+        if (cep.length !== 8) return;
+
+        fetch('https://viacep.com.br/ws/' + cep + '/json/')
+            .then(function(response) { return response.json(); })
+            .then(function(data) {
+                if (data.erro) return;
+                
+                document.getElementById('form:streetField').value = data.logradouro || '';
+                document.getElementById('form:neighborhoodField').value = data.bairro || '';
+                document.getElementById('form:cityField').value = data.localidade || '';
+                document.getElementById('form:stateField').value = data.uf || '';
+            })
+            .catch(function(err) {
+                console.error('Erro ao buscar CEP:', err);
+            });
+    }
+    </script>
   </ui:define>
 </ui:composition>
