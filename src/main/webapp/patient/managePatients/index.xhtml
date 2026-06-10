@@ -19,6 +19,10 @@
     <adm:breadcrumb title="#{msgs['managePatients.title']}" clear="true" />
 
     <h:form id="form">
+      <p:messages id="messages"
+        showDetail="true"
+        closable="true" />
+
       <p:panel header="#{msgs['managePatients.text.entities']}" styleClass="card no-border">
         <p:dataTable id="dt-entities" widgetVar="dtEntities" var="entity"
           value="#{managePatientsController.entities}"
@@ -114,11 +118,22 @@
             </p:inputText>
 
             <p:outputLabel for="cpfField" value="#{msgs['managePatients.field.cpf']}" />
-            <p:inputText id="cpfField"
-              value="#{managePatientsController.selectedEntity.cpf}"
-              required="true" maxlength="14" placeholder="000.000.000-00" style="width:100%">
-              <p:ajax event="blur" process="@this" update="cpfField" />
-            </p:inputText>
+
+            <h:panelGroup layout="block">
+              <p:inputMask id="cpfField"
+                value="#{managePatientsController.selectedEntity.cpf}"
+                mask="999.999.999-99"
+                required="true"
+                placeholder="000.000.000-00"
+                style="width:100%">
+                <p:ajax event="blur" process="@this" update="cpfMessage" />
+              </p:inputMask>
+
+              <p:message id="cpfMessage"
+                for="cpfField"
+                display="text"
+                style="display:block; margin-top:4px;" />
+            </h:panelGroup>
 
             <p:outputLabel for="birthDateField" value="#{msgs['managePatients.field.birthDate']}" />
             <p:datePicker id="birthDateField"
@@ -127,15 +142,19 @@
               required="true" placeholder="dd/mm/aaaa" style="width:100%" />
 
             <p:outputLabel for="phoneField" value="#{msgs['managePatients.field.phone']}" />
-            <p:inputText id="phoneField"
+            <p:inputMask id="phoneField"
               value="#{managePatientsController.selectedEntity.phone}"
-              maxlength="15" placeholder="(27) 99999-9999" style="width:100%" />
+              mask="(99) 99999-9999"
+              placeholder="(XX) 99999-9999"
+              style="width:100%" />
 
             <p:outputLabel for="cepField" value="CEP" />
-            <p:inputText id="cepField"
-              value="#{managePatientsController.selectedEntity.cep}"
-              maxlength="9" placeholder="00000-000" style="width:100%"
-              onblur="buscarCepViacep()" />
+            <p:inputMask id="cepField"
+                value="#{managePatientsController.selectedEntity.cep}"
+                mask="99999-999"
+                placeholder="00000-000"
+                style="width:100%"
+                onblur="buscarCepViacep()" />
 
             <p:outputLabel for="streetField" value="Rua" />
             <p:inputText id="streetField"
@@ -162,9 +181,12 @@
         </p:outputPanel>
 
         <f:facet name="footer">
-          <p:commandButton id="saveButton" value="#{msgs['jbutler.crud.button.save']}"
-            icon="pi pi-check" actionListener="#{managePatientsController.save}"
-            update="manage-entity-content" process="manage-entity-content @this"
+          <p:commandButton id="saveButton"
+            value="#{msgs['jbutler.crud.button.save']}"
+            icon="pi pi-check"
+            actionListener="#{managePatientsController.save}"
+            update="@form"
+            process="manage-entity-content @this"
             oncomplete="if(!args.validationError) PF('formDialog').hide();" />
           <p:commandButton value="#{msgs['jbutler.crud.button.cancel']}" icon="pi pi-times"
             onclick="PF('formDialog').hide()" />

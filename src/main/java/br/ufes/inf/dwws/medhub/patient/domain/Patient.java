@@ -8,6 +8,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Size;
+import br.ufes.inf.dwws.medhub.validation.CPF;
 
 import java.time.LocalDate;
 
@@ -21,9 +22,11 @@ public class Patient extends PersistentObjectSupport {
     private String name;
 
     @NotBlank
+    @CPF
     @Size(max = 14)  // Formato: 000.000.000-00
     @Column(nullable = false, unique = true)
     private String cpf;
+    // teste: 529.982.247-25
 
     @NotNull
     @Past

@@ -11,26 +11,21 @@ O projeto foi desenvolvido no contexto da disciplina **Desenvolvimento Web e Web
 O sistema contempla funcionalidades relacionadas à gestão de uma clínica médica, incluindo:
 
 - Cadastro, consulta, edição e remoção de pacientes;
-- Cadastro e consulta de médicos;
-- Associação de médicos a especialidades;
 - Agendamento de consultas;
-- Consulta de disponibilidade de médicos, salas e horários;
-- Controle de consultas por paciente, médico, sala e convênio;
 - Autenticação de usuários;
-- Organização do sistema em camadas de apresentação, negócio e persistência.
 
 ---
 
 ## Tecnologias utilizadas
 
 - Java 21
-- Jakarta EE Web Profile 11
+- Jakarta EE Web Profile 9.1
 - Jakarta Persistence API (JPA) 3.2
 - Jakarta Server Faces (JSF) 4.1
-- PrimeFaces 15.0
+- PrimeFaces 12
 - Jakarta CDI
 - Jakarta Security
-- JButler 1.4
+- JButler 2.1.2
 - Hibernate
 - MySQL Server 8.0
 - WildFly Preview
