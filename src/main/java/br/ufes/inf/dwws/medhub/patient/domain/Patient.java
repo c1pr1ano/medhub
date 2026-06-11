@@ -9,6 +9,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Size;
 import br.ufes.inf.dwws.medhub.validation.CPF;
+import jakarta.validation.constraints.Email;
 
 import java.time.LocalDate;
 
@@ -27,6 +28,12 @@ public class Patient extends PersistentObjectSupport {
     @Column(nullable = false, unique = true)
     private String cpf;
     // teste: 529.982.247-25
+
+    @NotBlank
+    @Email
+    @Size(max = 150)
+    @Column(nullable = false)
+    private String email;
 
     @NotNull
     @Past
@@ -58,6 +65,9 @@ public class Patient extends PersistentObjectSupport {
 
     public String getCpf() { return cpf; }
     public void setCpf(String cpf) { this.cpf = cpf; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) {this.email = email; }
 
     public LocalDate getBirthDate() { return birthDate; }
     public void setBirthDate(LocalDate birthDate) { this.birthDate = birthDate; }

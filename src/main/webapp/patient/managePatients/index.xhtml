@@ -135,6 +135,20 @@
                 style="display:block; margin-top:4px;" />
             </h:panelGroup>
 
+            <p:outputLabel for="emailField" value="E-mail" />
+
+            <h:panelGroup layout="block">
+                <p:inputText id="emailField"
+                    value="#{managePatientsController.selectedEntity.email}"
+                    required="true"
+                    placeholder="email@exemplo.com"
+                    style="width:100%" />
+
+                <p:message for="emailField"
+                    display="text"
+                    style="display:block; margin-top:4px;" />
+            </h:panelGroup>
+            
             <p:outputLabel for="birthDateField" value="#{msgs['managePatients.field.birthDate']}" />
             <p:datePicker id="birthDateField"
               value="#{managePatientsController.selectedEntity.birthDate}"
