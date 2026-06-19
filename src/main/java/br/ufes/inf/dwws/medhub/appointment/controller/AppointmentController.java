@@ -129,4 +129,15 @@ public class AppointmentController implements Serializable {
     }
 
     public Appointment getLastAppointment() { return lastAppointment; }
+
+    private String specialty;
+    private String specialtyDescription;
+
+    public String getSpecialty() { return specialty; }
+    public void setSpecialty(String specialty) { this.specialty = specialty; }
+
+    public String getSpecialtyDescription() { return specialtyDescription; }
+    public void setSpecialtyDescription(String specialtyDescription) { 
+        this.specialtyDescription = specialtyDescription; 
+    }
 }

@@ -54,6 +54,18 @@
             </p:inputText>
           </h:panelGroup>
 
+          <p:outputLabel for="specialtyField" value="Especialidade" />
+          <p:inputText id="specialtyField"
+            value="#{appointmentController.specialty}"
+            placeholder="Ex: Cardiologia" style="width:100%"
+            onblur="buscarEspecialidade(this.value)" />
+
+          <p:outputLabel value="Sobre a especialidade" />
+          <p:inputTextarea id="specialtyDescField"
+            readonly="true" rows="3" style="width:100%"
+            value="#{appointmentController.specialtyDescription}"
+            placeholder="Descrição carregada automaticamente..." />
+
           <p:outputLabel for="dateField" value="#{msgs['appointment.field.date']}" />
           <h:panelGroup>
             <p:message id="dateMsgs" for="dateField" />
@@ -103,5 +115,44 @@
         </p:panelGrid>
       </p:panel>
     </h:form>
+
+    <script>
+      //<![CDATA[
+      function buscarEspecialidade(nome) {
+          if (!nome || nome.trim().length < 3) return;
+
+          var field = document.getElementById('form:specialtyDescField');
+          field.value = 'Buscando...';
+
+          var query = 'SELECT ?item ?desc WHERE {' +
+              '?item wdt:P31 wd:Q930752.' +
+              '?item rdfs:label ?label.' +
+              '?item schema:description ?desc.' +
+              'FILTER(LANG(?label) = "pt" && LCASE(STR(?label)) = LCASE("' + nome.trim() + '"))' +
+              'FILTER(LANG(?desc) = "pt")' +
+              '} LIMIT 1';
+
+          var url = 'https://query.wikidata.org/sparql?query=' 
+                    + encodeURIComponent(query) 
+                    + '&format=json';
+
+          fetch(url, { headers: { 'Accept': 'application/sparql-results+json' } })
+          .then(function(r) { return r.json(); })
+          .then(function(data) {
+              var results = data.results.bindings;
+              if (results.length > 0 && results[0].desc) {
+                  field.value = results[0].desc.value;
+              } else {
+                  field.value = 'Nenhuma descricao encontrada para "' + nome + '"';
+              }
+          })
+          .catch(function(err) {
+              field.value = 'Erro ao buscar especialidade.';
+              console.error(err);
+          });
+      }
+      //]]>
+    </script>
   </ui:define>
 </ui:composition>
+
