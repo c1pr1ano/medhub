@@ -17,7 +17,7 @@ import java.util.Properties;
 public class EmailService {
 
     private static final String EMAIL_FROM = "fabio.volt.cipriano@gmail.com";
-    private static final String EMAIL_PASSWORD = "sedtdntthsjcudlp";
+    private static final String EMAIL_PASSWORD = ""; //tirar a senha né
 
     public void sendAppointmentConfirmation(Appointment appointment) {
             System.out.println(">>> Entrou no EmailService");

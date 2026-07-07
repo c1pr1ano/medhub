@@ -47,8 +47,7 @@ public class ManageUsersController extends CrudController<User> {
                 manageUsersService.authorize();
                 prepEntity();
                 manageUsersService.validateCreate(selectedEntity);
-                ((ManageUsersServiceImpl) manageUsersService)
-                        .saveWithHashedPassword(selectedEntity);
+                manageUsersService.saveWithHashedPassword(selectedEntity);
                 addGlobalI18nMessage(getBundleName(), FacesMessage.SEVERITY_INFO,
                         getBundlePrefix() + ".text.createSucceeded",
                         new Object[]{summarizeSelectedEntity()});

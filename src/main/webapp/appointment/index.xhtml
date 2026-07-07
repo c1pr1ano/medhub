@@ -55,10 +55,28 @@
           </h:panelGroup>
 
           <p:outputLabel for="specialtyField" value="Especialidade" />
-          <p:inputText id="specialtyField"
-            value="#{appointmentController.specialty}"
-            placeholder="Ex: Cardiologia" style="width:100%"
-            onblur="buscarEspecialidade(this.value)" />
+          <h:panelGroup>
+            <p:selectOneMenu id="specialtyField"
+                value="#{appointmentController.specialty}"
+                required="true"
+                filter="true"
+                filterMatchMode="contains"
+                style="width:100%">
+
+                <f:selectItem itemLabel="-- Selecione a especialidade --"
+                              itemValue=""
+                              noSelectionOption="true" />
+
+                <f:selectItems value="#{appointmentController.specialties}"
+                              var="esp"
+                              itemLabel="#{esp}"
+                              itemValue="#{esp}" />
+
+                <p:ajax event="itemSelect"
+                        listener="#{appointmentController.onSpecialtySelect}"
+                        update="specialtyDescField" />
+            </p:selectOneMenu>
+        </h:panelGroup>
 
           <p:outputLabel value="Sobre a especialidade" />
           <p:inputTextarea id="specialtyDescField"
@@ -116,7 +134,7 @@
       </p:panel>
     </h:form>
 
-    <script>
+    <!--<script>
       //<![CDATA[
       function buscarEspecialidade(nome) {
           if (!nome || nome.trim().length < 3) return;
@@ -152,7 +170,7 @@
           });
       }
       //]]>
-    </script>
+    </script>*/-->
   </ui:define>
 </ui:composition>
 

@@ -1,21 +1,34 @@
 package br.ufes.inf.dwws.medhub.appointment.controller;
 
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.Serializable;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
 import br.ufes.inf.dwws.medhub.appointment.domain.Appointment;
 import br.ufes.inf.dwws.medhub.appointment.service.AppointmentService;
 import br.ufes.inf.dwws.medhub.patient.domain.Patient;
 import br.ufes.inf.dwws.medhub.patient.persistence.PatientDAO;
+import jakarta.annotation.PostConstruct;
 import jakarta.ejb.EJB;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
-
-import java.io.Serializable;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.util.ArrayList;
-import java.util.List;
 
 @Named
 @SessionScoped
@@ -81,6 +94,8 @@ public class AppointmentController implements Serializable {
         date = null;
         time = null;
         notes = null;
+        specialty = null;
+        specialtyDescription = null;
     }
 
     private void addMessage(String msg) {
@@ -140,4 +155,179 @@ public class AppointmentController implements Serializable {
     public void setSpecialtyDescription(String specialtyDescription) { 
         this.specialtyDescription = specialtyDescription; 
     }
+
+    private List<String> specialties;
+    private Map<String, String> specialtyDescriptions = new HashMap<>();
+
+    @PostConstruct
+    public void init() {
+        specialties = buscarEspecialidadesWikidata();
+    }
+
+    public List<String> getSpecialties() {
+        return specialties;
+    }
+
+    public void onSpecialtySelect() {
+        if (specialty == null || specialty.isBlank()) {
+            specialtyDescription = "--";
+            return;
+        }
+
+        specialtyDescription = specialtyDescriptions.getOrDefault(specialty, "--");
+
+        if (specialtyDescription == null || specialtyDescription.isBlank()) {
+            specialtyDescription = "--";
+        }
+    }
+
+    private String capitalizeWords(String texto) {
+
+        if (texto == null || texto.isBlank()) {
+            return texto;
+        }
+
+        List<String> minusculas = List.of(
+                "da", "de", "do", "das", "dos",
+                "e", "em", "na", "no", "nas", "nos",
+                "para", "por", "com", "a", "o", "as", "os"
+        );
+
+        StringBuilder resultado = new StringBuilder();
+
+        String[] palavras = texto.toLowerCase().split("\\s+");
+
+        for (int i = 0; i < palavras.length; i++) {
+
+            String palavra = palavras[i];
+
+            // A primeira palavra sempre começa com maiúscula
+            if (i == 0 || !minusculas.contains(palavra)) {
+                palavra = Character.toUpperCase(palavra.charAt(0))
+                        + palavra.substring(1);
+            }
+
+            resultado.append(palavra);
+
+            if (i < palavras.length - 1) {
+                resultado.append(" ");
+            }
+        }
+
+        return resultado.toString();
+    }
+
+    private String capitalizeFirstLetter(String texto) {
+
+        if (texto == null || texto.isBlank()) {
+            return "--";
+        }
+
+        return Character.toUpperCase(texto.charAt(0)) + texto.substring(1);
+    }
+
+    private List<String> buscarEspecialidadesWikidata() {
+        List<String> resultado = new ArrayList<>();
+
+        try {
+            String sparql = """
+                SELECT ?item ?itemLabel ?desc WHERE {
+                    ?item wdt:P31 wd:Q930752.
+                    ?item rdfs:label ?itemLabel.
+                    OPTIONAL { ?item schema:description ?desc. FILTER(LANG(?desc) = "pt") }
+                    FILTER(LANG(?itemLabel) = "pt")
+                } LIMIT 100
+                """;
+
+            String url = "https://query.wikidata.org/sparql?query="
+                    + URLEncoder.encode(sparql, StandardCharsets.UTF_8)
+                    + "&format=json";
+
+            HttpURLConnection conn = (HttpURLConnection) URI.create(url).toURL().openConnection();
+            conn.setRequestMethod("GET");
+            conn.setRequestProperty("Accept", "application/sparql-results+json");
+            conn.setRequestProperty("User-Agent", "MedHub/1.0");
+
+            try (BufferedReader br = new BufferedReader(
+                    new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
+
+                JsonObject json = JsonParser.parseReader(br).getAsJsonObject();
+
+                JsonArray bindings = json
+                        .getAsJsonObject("results")
+                        .getAsJsonArray("bindings");
+
+                for (int i = 0; i < bindings.size(); i++) {
+                    JsonObject binding = bindings.get(i).getAsJsonObject();
+
+                if (binding.has("itemLabel")) {
+
+                    // Nome da especialidade
+                    String label = binding
+                            .getAsJsonObject("itemLabel")
+                            .get("value")
+                            .getAsString();
+
+                    label = capitalizeWords(label);
+
+                    // Descrição da especialidade
+                    String desc = "--";
+
+                    if (binding.has("desc")) {
+                        desc = binding
+                                .getAsJsonObject("desc")
+                                .get("value")
+                                .getAsString();
+
+                        desc = capitalizeFirstLetter(desc);
+
+                        if (desc == null || desc.isBlank()) {
+                            desc = "--";
+                        }
+                    }
+
+                    // Adiciona à lista e guarda a descrição
+                    if (!resultado.contains(label)) {
+                        resultado.add(label);
+                        specialtyDescriptions.put(label, desc);
+                    }
+                }
+            }
+            }
+
+            resultado.sort(String.CASE_INSENSITIVE_ORDER);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+
+            resultado.add("Cardiologia");
+            resultado.add("Dermatologia");
+            resultado.add("Neurologia");
+            resultado.add("Pediatria");
+            resultado.add("Psiquiatria");
+            resultado.add("Ginecologia");
+            resultado.add("Ortopedia");
+            resultado.add("Oftalmologia");
+        }
+
+        return resultado;
+    }
+
+    /*@PostConstruct
+    public void init() {
+        specialties = new ArrayList<>();
+
+        specialties.add("Cardiologia");
+        specialties.add("Dermatologia");
+        specialties.add("Neurologia");
+        specialties.add("Pediatria");
+        specialties.add("Psiquiatria");
+        specialties.add("Ginecologia");
+        specialties.add("Ortopedia");
+        specialties.add("Oftalmologia");
+    }
+
+    public List<String> getSpecialties() {
+        return specialties;
+    }*/
 }

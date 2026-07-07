@@ -25,6 +25,7 @@
 
       <p:panel header="#{msgs['managePatients.text.entities']}" styleClass="card no-border">
         <p:dataTable id="dt-entities" widgetVar="dtEntities" var="entity"
+        
           value="#{managePatientsController.entities}"
           emptyMessage="#{msgs['managePatients.text.emptyMessage']}"
           reflow="true"
