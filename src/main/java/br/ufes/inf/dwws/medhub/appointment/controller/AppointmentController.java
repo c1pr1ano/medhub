@@ -69,6 +69,9 @@ public class AppointmentController implements Serializable {
         appointment.setPatient(patient);
         appointment.setDoctorName(doctorName.trim());
         appointment.setDoctorCrm(doctorCrm.trim());
+        appointment.setSpecialty(specialty);
+        appointment.setSpecialtyDescription(specialtyDescription);
+        appointment.setSpecialtyUri(specialtyUris.get(specialty));
         appointment.setDateTime(LocalDateTime.of(date, LocalTime.parse(time)));
         appointment.setNotes(notes);
 
@@ -158,6 +161,7 @@ public class AppointmentController implements Serializable {
 
     private List<String> specialties;
     private Map<String, String> specialtyDescriptions = new HashMap<>();
+    private Map<String, String> specialtyUris = new HashMap<>();
 
     @PostConstruct
     public void init() {
@@ -270,6 +274,11 @@ public class AppointmentController implements Serializable {
 
                     label = capitalizeWords(label);
 
+                    String uri = binding
+                            .getAsJsonObject("item")
+                            .get("value")
+                            .getAsString();
+
                     // Descrição da especialidade
                     String desc = "--";
 
@@ -289,7 +298,10 @@ public class AppointmentController implements Serializable {
                     // Adiciona à lista e guarda a descrição
                     if (!resultado.contains(label)) {
                         resultado.add(label);
+
                         specialtyDescriptions.put(label, desc);
+
+                        specialtyUris.put(label, uri);
                     }
                 }
             }

@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="jakarta.faces.facelets"
+  xmlns:p="http://primefaces.org/ui"
+  xmlns:adm="http://github.com/adminfaces"
+  template="/WEB-INF/templates/template.xhtml">
+
+  <ui:define name="title">Publicação de Dados Semânticos</ui:define>
+
+  <ui:define name="description">
+    Endpoints Linked Data publicados pelo MedHub
+  </ui:define>
+
+  <ui:define name="body">
+    <adm:breadcrumb title="Publicação de Dados Semânticos" clear="true" />
+
+    <p:panel header="Publicação Linked Data" styleClass="card no-border">
+
+      <p>
+        O MedHub publica seus recursos seguindo princípios de Linked Data,
+        utilizando o vocabulário Schema.org e duas serializações RDF:
+        <strong>JSON-LD</strong> e <strong>Turtle</strong>.
+      </p>
+
+      <h3>Vocabulários:</h3>
+
+      <table class="table table-bordered table-striped">
+        <thead>
+          <tr>
+            <th>Classe do MedHub</th>
+            <th>Classe Schema.org</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Consulta</td>
+                <td>
+                    <a href="https://schema.org/Event" target="_blank">
+                        schema:Event
+                        <i class="pi pi-external-link" style="margin-left:4px;"></i>
+                    </a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Paciente</td>
+                <td>
+                    <a href="https://schema.org/Patient" target="_blank">
+                        schema:Patient
+                        <i class="pi pi-external-link" style="margin-left:4px;"></i>
+                    </a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Médico</td>
+                <td>
+                    <a href="https://schema.org/Physician" target="_blank">
+                        schema:Physician
+                        <i class="pi pi-external-link" style="margin-left:4px;"></i>
+                    </a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Especialidade</td>
+                <td>
+                    <a href="https://schema.org/MedicalSpecialty" target="_blank">
+                        schema:MedicalSpecialty
+                        <i class="pi pi-external-link" style="margin-left:4px;"></i>
+                    </a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Clínica</td>
+                <td>
+                    <a href="https://schema.org/MedicalClinic" target="_blank">
+                        schema:MedicalClinic
+                        <i class="pi pi-external-link" style="margin-left:4px;"></i>
+                    </a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Convênio</td>
+                <td>
+                    <a href="https://schema.org/Organization" target="_blank">
+                        schema:Organization
+                        <i class="pi pi-external-link" style="margin-left:4px;"></i>
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+      </table>
+
+      <h3>Endpoints JSON-LD:</h3>
+
+      <ul>
+        <li><a href="#{request.contextPath}/api/appointments" target="_blank">Consultas<i class="pi pi-external-link" style="margin-left:4px;"></i></a></li>
+        <li><a href="#{request.contextPath}/api/appointments/402" target="_blank">Consultas por ID<i class="pi pi-external-link" style="margin-left:4px;"></i></a></li>
+        <li><a href="#{request.contextPath}/api/patients" target="_blank">Pacientes<i class="pi pi-external-link" style="margin-left:4px;"></i></a></li>
+        <li><a href="#{request.contextPath}/api/patients/1" target="_blank">Pacientes por ID<i class="pi pi-external-link" style="margin-left:4px;"></i></a></li>
+        <li><a href="#{request.contextPath}/api/specialties" target="_blank">Especialidades<i class="pi pi-external-link" style="margin-left:4px;"></i></a></li>
+      </ul>
+
+      <h3>Endpoints Turtle:</h3>
+
+      <ul>
+        <li><a href="#{request.contextPath}/rdf/appointments" target="_blank">Consultas<i class="pi pi-external-link" style="margin-left:4px;"></i></a></li>
+        <li><a href="#{request.contextPath}/rdf/appointments/402" target="_blank">Consultas por ID<i class="pi pi-external-link" style="margin-left:4px;"></i></a></li>
+        <li><a href="#{request.contextPath}/rdf/patients" target="_blank">Pacientes<i class="pi pi-external-link" style="margin-left:4px;"></i></a></li>
+        <li><a href="#{request.contextPath}/rdf/patients/1" target="_blank">Pacientes por ID<i class="pi pi-external-link" style="margin-left:4px;"></i></a></li>
+        <li><a href="#{request.contextPath}/rdf/specialties" target="_blank">Especialidades<i class="pi pi-external-link" style="margin-left:4px;"></i></a></li>
+      </ul>
+
+      <h3>Grafo de Conhecimento</h3>
+
+      <div style="margin-bottom:15px;">
+          <label for="graphCenter"><strong>Selecionar entidade central:</strong></label>
+
+          <select id="graphCenter" style="margin-left:10px; padding:6px; border-radius:4px;">
+              <option value="consulta">Consulta</option>
+              <option value="paciente">Paciente</option>
+              <option value="medico">Médico</option>
+              <option value="especialidade">Especialidade</option>
+              <option value="clinica">Clínica</option>
+              <option value="convenio">Convênio</option>
+          </select>
+      </div>
+
+      <div id="medhubGraph"
+          style="width:100%; height:520px; border:1px solid #ddd; border-radius:8px; background:#fafafa;">
+      </div>
+
+      <script src="https://unpkg.com/cytoscape@3.28.1/dist/cytoscape.min.js"></script>
+
+      <script>
+      document.addEventListener("DOMContentLoaded", function () {
+
+          var graphData = {
+              consulta: {
+                  nodes: [
+                      { data: { id: 'consulta', label: 'Consulta\nschema:Event', type: 'main' } },
+                      { data: { id: 'paciente', label: 'Paciente\nschema:Patient' } },
+                      { data: { id: 'medico', label: 'Médico\nschema:Physician' } },
+                      { data: { id: 'especialidade', label: 'Especialidade\nschema:MedicalSpecialty' } },
+                      { data: { id: 'clinica', label: 'Clínica\nschema:MedicalClinic' } },
+                      { data: { id: 'convenio', label: 'Convênio\nschema:Organization' } },
+                      { data: { id: 'wikidata', label: 'Wikidata' } }
+                  ],
+                  edges: [
+                      { data: { source: 'consulta', target: 'paciente', label: 'paciente' } },
+                      { data: { source: 'consulta', target: 'medico', label: 'médico' } },
+                      { data: { source: 'consulta', target: 'especialidade', label: 'especialidade' } },
+                      { data: { source: 'especialidade', target: 'wikidata', label: 'sameAs' } },
+                      { data: { source: 'consulta', target: 'clinica', label: 'local' } },
+                      { data: { source: 'consulta', target: 'convenio', label: 'organizador' } }
+                  ]
+              },
+
+              paciente: {
+                  nodes: [
+                      { data: { id: 'paciente', label: 'Paciente\nschema:Patient', type: 'main' } },
+                      { data: { id: 'consulta', label: 'Consulta\nschema:Event' } },
+                      { data: { id: 'medico', label: 'Médico\nschema:Physician' } },
+                      { data: { id: 'clinica', label: 'Clínica\nschema:MedicalClinic' } }
+                  ],
+                  edges: [
+                      { data: { source: 'paciente', target: 'consulta', label: 'participa de' } },
+                      { data: { source: 'consulta', target: 'medico', label: 'atendido por' } },
+                      { data: { source: 'consulta', target: 'clinica', label: 'local' } }
+                  ]
+              },
+
+              medico: {
+                  nodes: [
+                      { data: { id: 'medico', label: 'Médico\nschema:Physician', type: 'main' } },
+                      { data: { id: 'consulta', label: 'Consulta\nschema:Event' } },
+                      { data: { id: 'especialidade', label: 'Especialidade\nschema:MedicalSpecialty' } },
+                      { data: { id: 'paciente', label: 'Paciente\nschema:Patient' } }
+                  ],
+                  edges: [
+                      { data: { source: 'medico', target: 'consulta', label: 'realiza' } },
+                      { data: { source: 'medico', target: 'especialidade', label: 'possui especialidade' } },
+                      { data: { source: 'consulta', target: 'paciente', label: 'paciente' } }
+                  ]
+              },
+
+              especialidade: {
+                  nodes: [
+                      { data: { id: 'especialidade', label: 'Especialidade\nschema:MedicalSpecialty', type: 'main' } },
+                      { data: { id: 'medico', label: 'Médico\nschema:Physician' } },
+                      { data: { id: 'consulta', label: 'Consulta\nschema:Event' } },
+                      { data: { id: 'wikidata', label: 'Wikidata' } }
+                  ],
+                  edges: [
+                      { data: { source: 'especialidade', target: 'medico', label: 'especializa' } },
+                      { data: { source: 'consulta', target: 'especialidade', label: 'usa' } },
+                      { data: { source: 'especialidade', target: 'wikidata', label: 'sameAs' } }
+                  ]
+              },
+
+              clinica: {
+                  nodes: [
+                      { data: { id: 'clinica', label: 'Clínica\nschema:MedicalClinic', type: 'main' } },
+                      { data: { id: 'consulta', label: 'Consulta\nschema:Event' } },
+                      { data: { id: 'medico', label: 'Médico\nschema:Physician' } },
+                      { data: { id: 'paciente', label: 'Paciente\nschema:Patient' } }
+                  ],
+                  edges: [
+                      { data: { source: 'clinica', target: 'consulta', label: 'sedia' } },
+                      { data: { source: 'consulta', target: 'medico', label: 'médico' } },
+                      { data: { source: 'consulta', target: 'paciente', label: 'paciente' } }
+                  ]
+              },
+
+              convenio: {
+                  nodes: [
+                      { data: { id: 'convenio', label: 'Convênio\nschema:Organization', type: 'main' } },
+                      { data: { id: 'consulta', label: 'Consulta\nschema:Event' } },
+                      { data: { id: 'paciente', label: 'Paciente\nschema:Patient' } },
+                      { data: { id: 'clinica', label: 'Clínica\nschema:MedicalClinic' } }
+                  ],
+                  edges: [
+                      { data: { source: 'convenio', target: 'consulta', label: 'organiza/cobre' } },
+                      { data: { source: 'consulta', target: 'paciente', label: 'paciente' } },
+                      { data: { source: 'consulta', target: 'clinica', label: 'local' } }
+                  ]
+              }
+          };
+
+          var cy = cytoscape({
+              container: document.getElementById('medhubGraph'),
+              elements: [],
+              style: [
+                  {
+                      selector: 'node',
+                      style: {
+                          'label': 'data(label)',
+                          'text-valign': 'center',
+                          'text-halign': 'center',
+                          'text-wrap': 'wrap',
+                          'text-max-width': 120,
+                          'font-size': 13,
+                          'font-weight': 'bold',
+                          'color': '#ffffff',
+                          'background-color': '#d89200',
+                          'width': 115,
+                          'height': 115,
+                          'border-width': 2,
+                          'border-color': '#ffffff'
+                      }
+                  },
+                  {
+                      selector: 'node[type = "main"]',
+                      style: {
+                          'background-color': '#0f5b73',
+                          'width': 145,
+                          'height': 145,
+                          'font-size': 15
+                      }
+                  },
+                  {
+                      selector: 'edge',
+                      style: {
+                          'label': 'data(label)',
+                          'curve-style': 'bezier',
+                          'target-arrow-shape': 'triangle',
+                          'target-arrow-color': '#777',
+                          'line-color': '#999',
+                          'width': 2,
+                          'font-size': 12,
+                          'text-background-color': '#ffffff',
+                          'text-background-opacity': 1,
+                          'text-background-padding': 4,
+                          'color': '#333'
+                      }
+                  }
+              ]
+          });
+
+          function renderGraph(center) {
+              var data = graphData[center];
+
+              cy.elements().remove();
+              cy.add(data.nodes);
+              cy.add(data.edges);
+
+              cy.layout({
+                  name: 'cose',
+                  animate: true,
+                  padding: 50,
+                  nodeRepulsion: 10000,
+                  idealEdgeLength: 170
+              }).run();
+
+              cy.fit();
+          }
+
+          renderGraph('consulta');
+
+          document.getElementById('graphCenter').addEventListener('change', function () {
+              renderGraph(this.value);
+          });
+
+      });
+      </script>
+
+      <h3>Tecnologias Utilizadas</h3>
+
+      <table class="table table-bordered table-striped">
+        <thead>
+          <tr>
+            <th>Tecnologia</th>
+            <th>Uso no MedHub</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>JSON-LD</td><td>Publicação dos recursos em formato compatível com Linked Data</td></tr>
+          <tr><td>Turtle</td><td>Serialização RDF textual</td></tr>
+          <tr><td>Schema.org</td><td>Vocabulário usado para descrever os recursos</td></tr>
+          <tr><td>Wikidata</td><td>Fonte aberta consumida via SPARQL</td></tr>
+          <tr><td>SPARQL</td><td>Consulta de especialidades médicas em dados interligados</td></tr>
+          <tr><td>Cytoscape.js</td><td>Biblioteca JavaScript para visualização de Grafos de Conhecimento</td></tr>
+          <tr><td>Jakarta EE</td><td>Implementação dos endpoints no backend</td></tr>
+          <tr><td>PrimeFaces</td><td>Interface de demonstração</td></tr>
+        </tbody>
+      </table>
+
+      <br/>
+
+    </p:panel>
+  </ui:define>
+</ui:composition>

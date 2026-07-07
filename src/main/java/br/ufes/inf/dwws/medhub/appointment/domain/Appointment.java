@@ -8,6 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 import java.time.LocalDateTime;
+import jakarta.persistence.Column;
 
 @Entity
 @Table(name = "Appointments")
@@ -40,6 +41,15 @@ public class Appointment extends PersistentObjectSupport {
     @Column(length = 500)
     private String notes;
 
+    @Column(length = 150)
+    private String specialty;
+
+    @Column(length = 500)
+    private String specialtyDescription;
+
+    @Column(length = 300)
+    private String specialtyUri;
+
     public Appointment() {}
 
     public Patient getPatient() { return patient; }
@@ -59,6 +69,30 @@ public class Appointment extends PersistentObjectSupport {
 
     public String getNotes() { return notes; }
     public void setNotes(String notes) { this.notes = notes; }
+
+    public String getSpecialty() {
+        return specialty;
+    }
+
+    public void setSpecialty(String specialty) {
+        this.specialty = specialty;
+    }
+
+    public String getSpecialtyDescription() {
+        return specialtyDescription;
+    }
+
+    public void setSpecialtyDescription(String specialtyDescription) {
+        this.specialtyDescription = specialtyDescription;
+    }
+
+    public String getSpecialtyUri() {
+        return specialtyUri;
+    }
+
+    public void setSpecialtyUri(String specialtyUri) {
+        this.specialtyUri = specialtyUri;
+    }
 
     @Override
     public String toString() {
