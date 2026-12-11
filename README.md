@@ -2,7 +2,17 @@
 
 MedHub é um sistema Web desenvolvido para apoiar a gestão integrada de clínicas médicas, contemplando processos assistenciais, administrativos e operacionais. O sistema centraliza informações relacionadas a pacientes, médicos, consultas, salas de atendimento, convênios e usuários, permitindo maior organização do fluxo clínico e melhor controle das atividades da clínica.
 
-O projeto foi desenvolvido no contexto da disciplina **Desenvolvimento Web e Web Semântica**, da Universidade Federal do Espírito Santo (UFES), utilizando tecnologias baseadas em Java e Jakarta EE.
+Trabalho desenvolvido no contexto da disciplina Desenvolvimento Web e Web Semântica (DWWS), no semestre 2026/1, do Programa de Pós-Graduação em Informática (PPGI) da Universidade Federal do Espírito Santo (UFES).
+
+**Professor:** Profº Vítor E. Silva Souza.
+
+**Autores:**
+
+- Fábio Cipriano Soave
+- Felipe Martins Hulle
+
+**Repositório original:** [2026-MedHub](https://github.com/dwws-ufes/2026-MedHub)
+
 
 ---
 
@@ -10,26 +20,30 @@ O projeto foi desenvolvido no contexto da disciplina **Desenvolvimento Web e Web
 
 O sistema contempla funcionalidades relacionadas à gestão de uma clínica médica, incluindo:
 
-- Cadastro, consulta, edição e remoção de pacientes;
-- Agendamento de consultas;
-- Autenticação de usuários;
+- Autenticação de usuários.
+- Cadastro e gerenciamento de pacientes.
+- Agendamento de consultas médicas.
+- Envio de confirmações de agendamento por e-mail.
+- Publicação de dados interligados (Linked Data).
+- Disponibilização de recursos em JSON-LD e Turtle.
+- Integração com dados externos por meio de SPARQL.
 
 ---
 
 ## Tecnologias utilizadas
 
 - Java 21
-- Jakarta EE Web Profile 9.1
-- Jakarta Persistence API (JPA) 3.2
-- Jakarta Server Faces (JSF) 4.1
-- PrimeFaces 12
-- Jakarta CDI
-- Jakarta Security
+- Jakarta EE
+- JSF e PrimeFaces
+- JPA e Hibernate
+- CDI e Jakarta Security
 - JButler 2.1.2
-- Hibernate
-- MySQL Server 8.0
-- WildFly Preview
-- Apache Maven 3.9.14
+- AdminFaces
+- MySQL 8
+- WildFly
+- Apache Maven
+- RDF, JSON-LD, Turtle e SPARQL
+- Schema.org e Wikidata
 
 ---
 
@@ -61,66 +75,6 @@ Antes de executar o projeto, é necessário ter instalado:
 * WildFly Preview;
 * Git.
 
-Também é necessário configurar o banco de dados e o datasource utilizado pela aplicação no WildFly.
-
----
-
-## Configuração do banco de dados
-
-Crie o banco de dados no MySQL:
-
-```sql
-CREATE DATABASE medhub;
-```
-
-Crie um usuário para a aplicação, caso ainda não exista:
-
-```sql
-CREATE USER 'medhub'@'localhost' IDENTIFIED BY 'medhub';
-GRANT ALL PRIVILEGES ON medhub.* TO 'medhub'@'localhost';
-FLUSH PRIVILEGES;
-```
-
----
-
-## Como executar
-
-Clone o repositório:
-
-```bash
-git clone https://github.com/dwws-ufes/2026-MedHub.git
-```
-
-Acesse a pasta do projeto:
-
-```bash
-cd 2026-MedHub
-```
-
-Compile o projeto:
-
-```bash
-mvn clean package
-```
-
-Faça o deploy no WildFly:
-
-```bash
-mvn wildfly:deploy
-```
-
-Ou execute o build e o deploy em um único comando:
-
-```bash
-mvn clean package wildfly:deploy
-```
-
-Após o deploy, acesse a aplicação pelo navegador:
-
-```text
-http://localhost:8080/medhub
-```
-
 ---
 
 ## Modelagem FrameWeb
@@ -150,32 +104,61 @@ Entre as principais entidades do sistema, destacam-se:
 
 ---
 
-## Build
+## Como executar
 
-Para gerar o arquivo `.war` da aplicação, execute:
+### 1. Configurar o banco de dados
 
-```bash
-mvn clean package
+Crie o banco de dados MySQL:
+
+```sql
+CREATE DATABASE medhub;
 ```
 
-O artefato será gerado em:
+Configure um datasource no WildFly com o seguinte nome JNDI:
 
 ```text
-target/medhub.war
+java:/datasources/medhub
 ```
+
+Utilize as credenciais do seu banco de dados local.
+
+### 2. Compilar e implantar
+
+Com o MySQL e o WildFly em execução, execute na raiz do projeto:
+
+```bash
+mvn clean package wildfly:deploy
+```
+
+### 3. Acessar a aplicação
+
+A aplicação estará disponível em:
+
+http://localhost:8080/medhub
+
+## Linked Data
+
+Os recursos semânticos são disponibilizados nos seguintes endpoints:
+
+| Recurso | JSON-LD | Turtle |
+|---|---|---|
+| Consultas | `/api/appointments` | `/rdf/appointments` |
+| Pacientes | `/api/patients` | `/rdf/patients` |
+| Especialidades | `/api/specialties` | `/rdf/specialties` |
+
+Os endpoints são relativos ao endereço da aplicação.
+
+## Estrutura do projeto
+
+- `src/`: código-fonte da aplicação.
+- `docs/`: documentação e modelos arquiteturais.
+- `docs/Gerador de Código/`: códigos gerados pelo Visual Paradigm.
+- `pom.xml`: configuração do Maven.
 
 ---
 
 ## Licença
 
+Distribuído sob a licença GNU General Public License v3.0, conforme o arquivo [LICENSE.txt](LICENSE.txt).
+
 Este projeto foi desenvolvido para fins acadêmicos, no contexto da disciplina Desenvolvimento Web e Web Semântica da UFES.
-
----
-
-## Autores
-
-* Fábio Cipriano Soave
-* Felipe Martins Hulle
-
-```
-```

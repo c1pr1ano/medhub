@@ -16,11 +16,16 @@ import java.util.Properties;
 @Stateless
 public class EmailService {
 
-    private static final String EMAIL_FROM = "fabio.volt.cipriano@gmail.com";
-    private static final String EMAIL_PASSWORD = ""; //tirar a senha né
+    private static final String EMAIL_FROM = System.getenv("MEDHUB_EMAIL"); //adicione o email aqui
+    private static final String EMAIL_PASSWORD = System.getenv("MEDHUB_EMAIL_PASSWORD"); //adicione a senha aqui
 
     public void sendAppointmentConfirmation(Appointment appointment) {
-            System.out.println(">>> Entrou no EmailService");
+        System.out.println(">>> Entrou no EmailService");
+        
+        if (EMAIL_FROM == null || EMAIL_FROM.isBlank() || EMAIL_PASSWORD == null || EMAIL_PASSWORD.isBlank()) {
+            return;
+        }
+        
         try {
             if (appointment.getPatient() == null || appointment.getPatient().getEmail() == null) {
                 System.out.println(">>> Paciente sem e-mail.");

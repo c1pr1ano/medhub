@@ -44,3 +44,15 @@ target/
 # Netbeans IDE
 nb-configuration.xml
 nbproject/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local configuration
+*.local.properties
+
+# Operating system
+.DS_Store
+Thumbs.db
